@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwick Light — a point and click tale</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <header id="titlebar">
+    <h1>EMBERWICK LIGHT</h1>
+    <p id="objective">The lamp is out, and a ship is coming through the storm. Light the lamp.</p>
+  </header>
+
+  <!-- The painted scene is drawn into this SVG by src/scene.js -->
+  <div id="scene-wrap">
+    <svg id="scene" viewBox="0 0 1280 560" preserveAspectRatio="xMidYMid meet"
+         role="img" aria-label="The lamp room of Emberwick lighthouse on a stormy night"></svg>
+    <div id="beam" aria-hidden="true"></div>
+    <div id="victory" hidden>
+      <div class="victory-card">
+        <h2>THE LIGHT IS BACK</h2>
+        <p>The beam sweeps the black water. Out in the storm, the <em>Silver Gull</em>
+           turns toward home — and Pip purrs like a small engine.</p>
+        <button id="again" type="button">Play again</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dialogue" aria-live="polite">
+    <span id="speaker">Mara</span>
+    <span id="line">Rain on the glass, dark in the lamp room, and a ship out there somewhere. The lamp has to burn tonight.</span>
+  </div>
+
+  <footer id="inventory-bar">
+    <span id="inv-label">Satchel</span>
+    <div id="slots" role="listbox" aria-label="Inventory"></div>
+    <span id="hint">Click a thing to use it. Tab cycles hotspots, Enter uses one, 1–3 picks a satchel item.</span>
+  </footer>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
