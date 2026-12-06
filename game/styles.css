@@ -1,0 +1,119 @@
+/* Emberwick Light — painted look: dusk oils, warm lamp-glow, parchment dialogue. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #0b0e1a;
+  color: #f3e9d2;
+  font-family: Georgia, 'Times New Roman', serif;
+  display: flex; justify-content: center;
+}
+#stage { width: 1280px; max-width: 100vw; display: flex; flex-direction: column; }
+
+#titlebar {
+  padding: 10px 18px 8px;
+  display: flex; align-items: baseline; gap: 18px;
+  background: linear-gradient(180deg, #171b31, #10132a);
+  border-bottom: 2px solid #6b5636;
+}
+#titlebar h1 {
+  font-size: 26px; letter-spacing: 6px; color: #ffcf6e;
+  text-shadow: 0 0 18px rgba(255, 190, 80, .45);
+  white-space: nowrap;
+}
+#objective { font-style: italic; color: #cfc4a8; font-size: 15px; }
+
+#scene-wrap { position: relative; background: #0b0e1a; }
+#scene { display: block; width: 100%; height: auto; }
+
+/* Sweeping beam once the lamp is lit. */
+#beam {
+  position: absolute; left: 62%; top: 24%; width: 0; height: 0;
+  pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, rgba(255, 214, 120, .55), rgba(255, 214, 120, 0));
+  clip-path: polygon(0 46%, 100% 0, 100% 100%);
+  transform-origin: left center;
+  transition: opacity 1.2s ease;
+}
+#beam.on { width: 38%; height: 120px; opacity: 1; animation: sweep 7s ease-in-out infinite alternate; }
+@keyframes sweep { from { transform: rotate(-14deg); } to { transform: rotate(12deg); } }
+
+/* Hotspot rings: a soft pulse so each usable thing reads as usable. */
+.hotspot { cursor: pointer; }
+.hotspot .ring {
+  fill: none; stroke: #ffd97a; stroke-width: 3;
+  stroke-dasharray: 10 7; opacity: .85;
+  transform-box: fill-box; transform-origin: center;
+  animation: spin 14s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(255, 210, 110, .9));
+}
+.hotspot:hover .ring, .hotspot:focus .ring, .hotspot.kb-focus .ring {
+  stroke: #fff3c4; stroke-width: 4; opacity: 1;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.hotspot .tag {
+  font-family: Georgia, serif; font-size: 17px; font-weight: bold;
+  fill: #fff3c4; stroke: #201408; stroke-width: 4; paint-order: stroke;
+  pointer-events: none; opacity: 0; transition: opacity .15s;
+}
+.hotspot:hover .tag, .hotspot:focus .tag, .hotspot.kb-focus .tag { opacity: 1; }
+.hotspot.done { opacity: .55; }
+.hotspot.done .ring { stroke: #9db38a; animation: none; stroke-dasharray: 4 6; }
+
+/* Rain over the window, lamp glow, cat tail — small painted motion. */
+.rain { stroke: #bcd6ff; stroke-width: 2; opacity: .5; animation: fall 1.1s linear infinite; }
+@keyframes fall { from { transform: translateY(-14px); } to { transform: translateY(26px); } }
+.lamp-glow { opacity: 0; transition: opacity 1.4s ease; }
+.lamp-glow.lit { opacity: 1; }
+.flame { opacity: 0; transition: opacity .8s ease; transform-box: fill-box; transform-origin: center bottom; }
+.flame.lit { opacity: 1; animation: flick 1.6s ease-in-out infinite alternate; }
+@keyframes flick { from { transform: scaleY(1); } to { transform: scaleY(1.12) scaleX(.96); } }
+.cat-tail { transform-box: fill-box; transform-origin: 100% 100%; animation: tail 3.4s ease-in-out infinite alternate; }
+@keyframes tail { from { transform: rotate(-6deg); } to { transform: rotate(10deg); } }
+.sea-line { animation: drift 5s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+
+#victory {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 10, 26, .45);
+}
+#victory[hidden] { display: none; }
+.victory-card {
+  background: linear-gradient(180deg, #2a2113, #191307);
+  border: 2px solid #ffcf6e; border-radius: 10px;
+  padding: 26px 34px; text-align: center; max-width: 560px;
+  box-shadow: 0 0 60px rgba(255, 200, 90, .35);
+}
+.victory-card h2 { color: #ffcf6e; letter-spacing: 4px; font-size: 30px; margin-bottom: 10px; }
+.victory-card p { color: #efe3c2; font-size: 17px; line-height: 1.5; }
+.victory-card button {
+  margin-top: 16px; font-family: Georgia, serif; font-size: 16px;
+  background: #ffcf6e; color: #241a05; border: none; border-radius: 6px;
+  padding: 9px 22px; cursor: pointer;
+}
+.victory-card button:hover { background: #ffe1a0; }
+
+#dialogue {
+  display: flex; gap: 12px; align-items: baseline;
+  background: linear-gradient(180deg, #efe3c2, #e2d0a6);
+  color: #2a2113; padding: 12px 18px; min-height: 58px;
+  border-top: 2px solid #6b5636; border-bottom: 2px solid #6b5636;
+}
+#speaker { font-weight: bold; color: #7a4d12; white-space: nowrap; }
+#speaker::after { content: ":"; }
+#line { font-style: italic; font-size: 17px; line-height: 1.4; }
+
+#inventory-bar {
+  display: flex; align-items: center; gap: 14px;
+  background: #171b31; padding: 10px 18px 14px;
+}
+#inv-label { color: #ffcf6e; letter-spacing: 2px; font-size: 14px; text-transform: uppercase; }
+#slots { display: flex; gap: 10px; }
+.slot {
+  width: 74px; height: 64px; border: 2px solid #6b5636; border-radius: 8px;
+  background: #232842; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; color: #cfc4a8; font-size: 12px; gap: 2px;
+}
+.slot .glyph { font-size: 28px; line-height: 1; }
+.slot.empty { opacity: .55; cursor: default; }
+.slot.selected { border-color: #ffcf6e; box-shadow: 0 0 12px rgba(255, 207, 110, .7); color: #ffe9b0; }
+#hint { margin-left: auto; color: #8d94b5; font-size: 13px; font-style: italic; }
